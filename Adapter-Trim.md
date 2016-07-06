@@ -43,7 +43,6 @@ We can run flexbar on single files or two paired files simultaneously. To run on
 # flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
 ```
 
-```
 This would produce two files in the adaptor_trimmed directory, prefixed with UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
 and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a simple nested loop, to run the command on all 12 files simultaneously.
 
