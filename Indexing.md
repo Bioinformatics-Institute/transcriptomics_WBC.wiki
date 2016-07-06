@@ -34,7 +34,7 @@ Create reference and splice site index files for use with HISAT2
 
     mkdir index/hisat2
     hisat2-build $RNAWORKING/fasta/chr22_ERCC92.fa index/hisat2
-    extract_splice_sites.py annotations/genes_chr22_ERCC92.gtf > index/hisat2/splicesites.txt
+    extract_splice_sites.py annotation/genes_chr22_ERCC92.gtf > index/hisat2/splicesites.txt
 
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
 ---
