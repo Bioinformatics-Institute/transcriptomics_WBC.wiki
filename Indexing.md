@@ -6,18 +6,19 @@
 
 Create a bowtie index for chr22 and the ERCC spike-in sequences and write it to a 'bwt' sub-directory:
 
-	cd $RNA_HOME/refs/hg19/
-	mkdir -p bwt/chr22_ERCC92
-	bowtie2-build fasta/chr22_ERCC92/chr22_ERCC92.fa bwt/chr22_ERCC92/chr22_ERCC92
-	cp $RNA_HOME/refs/hg19/fasta/chr22_ERCC92/*.fa $RNA_HOME/refs/hg19/bwt/chr22_ERCC92/
-	ls bwt/chr22_ERCC92/
+	cd $RNAWORKING
+        mkdir fasta
+        tar -xzvf $RNARAW/chr22_ERCC92.tar.gz --directory fasta
+        ls fasta
+        mkdir index
+        bowtie2-build fasta/chr22_ERCC92.fa index/chr22_ERCC92
+        ls index
 
-To create an index for all chromosomes instead of just chr22 you would do the following:
+To create an index for the full hg19 genome instead of just chr22 you would do the following:
 ```
-#cd $RNA_HOME/refs/hg19/
-#mkdir bwt
-#bowtie2-build fasta/hg19.fa bwt/hg19
-#mv $RNA_HOME/refs/hg19/fasta/hg19.fa $RNA_HOME/refs/hg19/bwt/
+
+#bowtie2-build fasta/hg19.fa index/hg19
+
 ```
 
 ---
