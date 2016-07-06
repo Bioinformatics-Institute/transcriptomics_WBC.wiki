@@ -34,20 +34,8 @@ Identify the following components of each read: read name, read sequence, and qu
 How many reads are there in the first library?
 Decompress file on the fly with 'zcat', pipe into 'grep', search for the read name prefix and pipe into 'wc' to do a word count ('-l' gives lines)
 
-	zcat $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz | grep -P "^\@HWI" | wc -l
+    zcat $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz | grep -P "^\@HWI" | wc -l
 
----
-##PRACTICAL EXERCISE 2
-
-Assignment: Download an additional dataset and unpack it. This data will be used in future practical exercises. 
-
-* Hint: Do this in a separate working directory called ‘practice’ and create sub-directories for organization (data, alignments, etc).
-* In this exercise you will download an archive of publicly available read data in FASTQ format from here:
-http://genome.wustl.edu/pub/rnaseq/data/alignment_practical.tar
-
-Solution: When you are ready you can check your approach against the [Solutions](https://github.com/griffithlab/rnaseq_tutorial/wiki/Solutions#practical-exercise-2---data)
-
----
 
 
 | [[Previous Section|Indexing]] | [[This Section|RNAseq-Data]] | [[Next Section|PreAlignment-QC]]    |
