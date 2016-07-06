@@ -2,17 +2,24 @@
 
 #1-iv. Indexing
 
-###Create a bowtie2 index
-
-Create a bowtie index for chr22 and the ERCC spike-in sequences and write it to a 'bwt' sub-directory:
+###Use **tar** to extract some files you will need from $RNARAW into subdirectories
 
     cd $RNAWORKING
     mkdir fasta
     tar -xzvf $RNARAW/chr22_ERCC92.tar.gz --directory fasta
     ls fasta
+    mkdir annotation
+    gunzip -c $RNARAW/genes_chr22_ERCC92.gtf.gz > annotation/genes_chr22_ERCC92.gtf
+    ls annotation
+
+###Create a bowtie2 index
+
+Create a bowtie index for chr22 and the ERCC spike-in sequences and write it to a 'index/bwt2' sub-directory:
+
     mkdir index
-    bowtie2-build fasta/chr22_ERCC92.fa index/chr22_ERCC92
-    ls index
+    mkdir index/bwt2
+    bowtie2-build fasta/chr22_ERCC92.fa index/bwt2/chr22_ERCC92
+    ls index/bwt2
 
 To create an index for the full hg19 genome instead of just chr22 you would do the following:
 ```
