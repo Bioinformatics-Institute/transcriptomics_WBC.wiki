@@ -9,15 +9,10 @@ Video Tutorial here:
 * http://www.youtube.com/watch?v=bz93ReOv87Y
 
 Make an output directory, run FastQC on a fastq file, and view the outputs in Firefox:
-```
     cd $RNAWORKING
     mkdir fastqc
     fastqc $RNARAW/HBR_Rep1_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.gz -outdir fastqc/
     firefox fastqc/HBR_Rep1_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1_fastqc.html
-
-```
-
-
 ---
 ##PRACTICAL EXERCISE 3
 
