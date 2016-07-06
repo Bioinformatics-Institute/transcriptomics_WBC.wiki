@@ -40,11 +40,10 @@ Create index files for use with STAR
 ####OPTIONAL ALTERNATIVE - HISAT2 indexes
 Create reference and splice site index files for use with HISAT2
 
-	cd $RNA_HOME/refs/hg19/
-	mkdir -p hisat2/chr22_ERCC92
-	hisat2-build $RNA_HOME/refs/hg19/fasta/chr22_ERCC92/chr22_ERCC92.fa $RNA_HOME/refs/hg19/hisat2/chr22_ERCC92/chr22_ERCC92
 
-	extract_splice_sites.py $RNA_HOME/refs/hg19/genes/genes_chr22_ERCC92.gtf > $RNA_HOME/refs/hg19/hisat2/chr22_ERCC92/splicesites.txt
+    mkdir index/hisat2
+    hisat2-build $RNAWORKING/fasta/chr22_ERCC92.fa index/hisat2
+    extract_splice_sites.py annotations/genes_chr22_ERCC92.gtf > index/hisat2/splicesites.txt
 
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
 ---
