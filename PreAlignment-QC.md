@@ -8,16 +8,15 @@ You can use FastQC to get a sense of your data quality before alignment:
 Video Tutorial here: 
 * http://www.youtube.com/watch?v=bz93ReOv87Y
 
-Try to run FastQC on your fastq files:
+Run FastQC on a fastq file:
 ```
-cd $RNA_HOME/data
-fastqc *.fastq.gz
+    cd $RNAWORKING
+    mkdir fastqc
+    fastqc $RNARAW/HBR_Rep1_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.gz -outdir fastqc/
+    firefox fastqc/HBR_Rep1_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1_fastqc.html
+
 ```
 
-Then, go to the following url in your browser:
-* http://__YOUR_IP_ADDRESS__/workspace/rnaseq/data/
-* Note, you must replace __YOUR_IP_ADDRESS__ with your own amazon instance IP (ex. 101.0.1.101))
-* Click on any of the *_fastqc.html files to view the FastQC report
 
 ---
 ##PRACTICAL EXERCISE 3
