@@ -29,23 +29,22 @@ To create an index for the full hg19 genome instead of just chr22 you would do t
 ```
 
 ---
-###OPTIONAL ALTERNATIVE - STAR indexes
-Create index files for use with STAR
-
-    mkdir index/star
-    STAR --runMode genomeGenerate --genomeDir index/star --genomeFastaFiles $RNAWORKING/fasta/chr22_ERCC92.fa --runThreadN 2 --sjdbGTFfile $RNAWORKING/annotation/genes_chr22_ERCC92.gtf --sjdbOverhang 100
-
-####END OF OPTIONAL ALTERNATIVE - STAR indexes
----
 ####OPTIONAL ALTERNATIVE - HISAT2 indexes
 Create reference and splice site index files for use with HISAT2
-
 
     mkdir index/hisat2
     hisat2-build $RNAWORKING/fasta/chr22_ERCC92.fa index/hisat2
     extract_splice_sites.py annotations/genes_chr22_ERCC92.gtf > index/hisat2/splicesites.txt
 
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
+---
+###OPTIONAL ALTERNATIVE - STAR indexes (~30 minutes!!)
+Create index files for use with STAR
+
+    mkdir index/star
+    STAR --runMode genomeGenerate --genomeDir index/star --genomeFastaFiles $RNAWORKING/fasta/chr22_ERCC92.fa --runThreadN 2 --sjdbGTFfile $RNAWORKING/annotation/genes_chr22_ERCC92.gtf --sjdbOverhang 100
+
+####END OF OPTIONAL ALTERNATIVE - STAR indexes
 ---
 
 | [[Previous Section|Annotation]] | [[This Section|Indexing]]   | [[Next Section|RNAseq-Data]] |
