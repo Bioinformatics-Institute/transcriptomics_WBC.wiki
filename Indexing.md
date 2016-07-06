@@ -2,7 +2,7 @@
 
 #1-iv. Indexing
 
-###Use **tar** to extract some files you will need from $RNARAW into subdirectories
+###Use `tar` to extract some files you will need from $RNARAW into subdirectories
 
     cd $RNAWORKING
     mkdir fasta
