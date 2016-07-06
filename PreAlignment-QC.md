@@ -8,7 +8,7 @@ You can use FastQC to get a sense of your data quality before alignment:
 Video Tutorial here: 
 * http://www.youtube.com/watch?v=bz93ReOv87Y
 
-Run FastQC on a fastq file:
+Make an output directory, run FastQC on a fastq file, and view the outputs in Firefox:
 ```
     cd $RNAWORKING
     mkdir fastqc
