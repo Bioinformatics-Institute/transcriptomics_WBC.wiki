@@ -1,12 +1,12 @@
 ![RNA-seq Flowchart - Module 3](Images/RNA-seq_Flowchart3.png)
 
 #2-i. Adapter Trim
-[OPTIONAL]
-Use Flexbar to trim sequence adapter from the read FASTQ files.  The output of this step will be trimmed FASTQ files for each data set.
+
+Use Flexbar to trim sequence adapter from the read FASTQ files.  The output of this step will be adaptor-trimmed FASTQ files for each data set.
 
 Refer to the Flexbar project and manual for a more detailed explanation:
-* http://sourceforge.net/projects/flexbar/
-* http://sourceforge.net/p/flexbar/wiki/Manual/
+* https://github.com/seqan/flexbar
+* https://github.com/seqan/flexbar/wiki/Manual
 
 Flexbar basic usage:
 ```
@@ -29,25 +29,32 @@ Extra options specified below:
 * '--pre-trim-right' trim a fixed number of bases at right read end. For example, to trim 5 bases at the right side of reads: --pre-trim-right 5
 * '--pre-trim-phred' trim based on phred quality value to deal with higher error rates towards the end of reads. For example, to trim the 3' end until quality offset value 30 or higher is reached, specify: --pre-trim-phred 30
 
-##Flexbar trim
+##Flexbar adaptor trimming
 
-First, set up some directories for output
-
-```
-cd $RNA_HOME/
-export RNA_DATA_DIR=$RNA_HOME/data
-echo $RNA_DATA_DIR
-
-mkdir -p $RNA_DATA_DIR/trimmed
-export RNA_DATA_TRIM_DIR=$RNA_DATA_DIR/trimmed
-echo $RNA_DATA_TRIM_DIR
-```
-
-Download necessary Illumina adaptor sequence files.
+We are simply going to remove adaptors and not use the trimming function (which will be done later). First, set up some directories for output
 
 ```
-cd $RNA_HOME/refs
-wget http://genome.wustl.edu/pub/rnaseq/trim/illumina_multiplex.fa
+    cd $RNAWORKING/
+    mkdir adaptor_trimmed
+```
+
+We can run flexbar on single files or two paired files simultaneously. To run on two paired files, we would run:
+```
+# flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
+```
+
+```
+This would produce two files in the adaptor_trimmed directory, prefixed with UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
+and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a simple nested loop, to run the command on all 12 files simultaneously.
+
+```
+    for sample in UHR HBR
+    do
+        for var in 1 2 3
+        do flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/${sample}_Rep${var}_ERCC-Mix?_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/${sample}_Rep${var}_ERCC-Mix?_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/${sample}_Rep${rep}-Mix?_Build37-ErccTranscripts-chr22
+        done
+    done
+
 ```
 
 Use flexbar to remove illumina adaptor sequences (if any) and trim first 13 bases of each read. In our tests, each sample took ~30 seconds to trim
