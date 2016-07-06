@@ -23,7 +23,7 @@ Make an output directory, run SolexaQA++ on a fastq file, and view some PDF outp
     mkdir solexaqa
     SolexaQA++ analysis $RNARAW/HBR_Rep1_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.gz -d solexaqa
     gnome-open solexaqa
-
+```
 ---
 ##PRACTICAL EXERCISE 3
 
