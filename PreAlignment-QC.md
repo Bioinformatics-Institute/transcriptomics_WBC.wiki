@@ -27,19 +27,20 @@ Make an output directory, run SolexaQA++ on a fastq file, and view some PDF outp
 ---
 ##PRACTICAL EXERCISE 3
 
-Assignment: Run FASTQC on one of the additional fastq files you downloaded in the previous practical exercise. 
+Assignment: Run FASTQC or SolexaQA++ on one of the additional fastq files. 
 
-* Hint: Remember that you stored this data in a separate working directory called ‘practice’.
-* Hint: Use the same approach as above to get a copy of the fastq file on your local machine by downloading it from your cloud instance.
-
-Run FASTQC on the file 'hcc1395_normal_1.fastq.gz' and answer these questions by examining the output.
-
-* How many total sequences are there?
-* What is the range (x - y) of read lengths observed?
-* What is the most common average sequence quality score?
-* What is the most common kmer that is observed?
-
-Solution: When you are ready you can check your approach against the [Solutions](https://github.com/griffithlab/rnaseq_tutorial/wiki/Solutions#practical-exercise-3---qc)
+* Hint: Remember that this data is stored as read-only compressed files in $RNARAW.
+* Hint: Both FASTQC and SolexaQA++ can run on compressed (.gz) files.
+* Hint: To get help on using these programs, try
+```
+    SolexaQA++ help
+    fastqc -help
+```
+* Hint: You can also simply run:
+```
+   fastqc
+```
+This will pop up the GUI (Graphical User Interface) version of fastqc. In the GUI, you can select any files, run fastqc and view the report.
 
 ---
 
