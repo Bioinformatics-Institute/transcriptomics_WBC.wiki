@@ -78,7 +78,7 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
 #Convert HISAT2 sam files to bam files (required for cufflinks)
         samtools view -b -S hisat2/${sample}_R${rep}.sam > hisat2/${sample}_R${rep}.bam
 #Now sort the HISAT2 bam files (also required for cufflinks)
-        samtools sort hisat2/${sample}_R${rep}.bam -o hisat2/${sample}_R${rep}_sorted.bam
+        samtools sort hisat2/${sample}_R${rep}.bam -f hisat2/${sample}_R${rep}_sorted.bam
 
         done
     done
