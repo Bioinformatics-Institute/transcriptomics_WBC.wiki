@@ -82,7 +82,15 @@ This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed,
 Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (by default) removes reads that are below 25 bp, and removes unpaired reads (to a separate file, so you don't lose them). SolexaQA++ lengthsort requires both the left and right reads, but we can run the program on all the files using a wildcard (*).
 ```
     mkdir $RNAWORKING/sort
-    SolexaQA++ lengthsort *1.fastq.trimmed.gz *2.fastq.trimmed.gz -d sort
+    for rep in 1 2 3
+    do 
+         SolexaQA++ lengthsort trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz --reads2 trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -c -d sort
+    done
+
+    for rep in 1 2 3
+    do 
+         SolexaQA++ lengthsort trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz --reads2 trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -c -d sort
+    done
     ls sort
 ```
 These files have now had adaptors removed, have been trimmed by quality, had reads <25bp and unpaired reads removed. These files will be used for downstream analysis.
