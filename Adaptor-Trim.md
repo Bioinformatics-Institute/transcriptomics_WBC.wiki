@@ -82,25 +82,29 @@ This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed,
 Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (by default) removes reads that are below 25 bp, and removes unpaired reads (to a separate file, so you don't lose them). SolexaQA++ lengthsort requires both the left and right reads, but we can run the program on all the files using a wildcard (*).
 ```
     mkdir $RNAWORKING/sort
-    for rep in 1 2 3
-    do 
-         SolexaQA++ lengthsort trim/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
-
-         SolexaQA++ lengthsort trim/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
+    for sample in HBR UHR 
+    do
+        for rep in 1 2 3
+        do 
+         SolexaQA++ lengthsort trim/${sample}_R${rep}_1.fastq.trimmed.gz trim/${sample}_R${rep}_2.fastq.trimmed.gz -d sort
+        done
     done
     ls sort
 ```
-These files have now had adaptors removed, have been trimmed by quality, had reads <25bp and unpaired reads removed. These files will be used for downstream analysis. However you've probably noticed the names becoming long and unwieldy. Long names can be useful; for example, the name tells us which ERCC mix was used. But let's simplify the names:
+These files have now had adaptors removed, have been trimmed by quality, had reads <25bp and unpaired reads removed. These files will be used for downstream analysis. However you've probably noticed the names becoming long and unwieldy again. Long names can be useful; for example, the name tells us which ERCC mix was used. We're also leaving a trail of intermediate files and folders behind us (which can be useful in some circumstances). Let's get our final files and put them in a separate directory, and clean up behind us:
 
 ```
-    for rep in 1 2 3
-    do 
-        mv sort/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/UHR_R${rep}_L.fastq.gz
-        mv sort/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/UHR_R${rep}_R.fastq.gz
-
-        mv sort/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/HBR_R${rep}_L.fastq.gz
-        mv sort/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/HBR_R${rep}_R.fastq.gz
+    mkdir final
+    for sample in HBR UHR
+    do
+        for rep in 1 2 3
+        do 
+        mv sort/${sample}_R{rep}_1.fastq.trimmed.paired.gz final/${sample}_R${rep}_1.fastq.gz
+        mv sort/${sample}_R{rep}_2.fastq.trimmed.paired.gz final/${sample}_R${rep}_2.fastq.gz
     done
+    rm -r $RNAWORKING/adaptor_trimmed
+    rm -r $RNAWORKING/trim
+    rm -r $RNAWORKING/sort
 
 ```
 
