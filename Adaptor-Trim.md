@@ -68,8 +68,26 @@ We can call 3 files by using:
 ```
 ..in a nested loop. 
 
-	
-Optional exercise: Compare the FastQC reports for fastq files before and after trimming. 
+## SolexaQA dynamictrim and lengthsort
+
+We can use SolexaQA++ to trim reads by quality, remove reads below a minimum length, and discard reads without a mate.
+We will  run two subprograms of SolexaQA++: dynamictrim and lengthsort.
+
+```
+    cd $RNAWORKING
+    mkdir trim
+    SolexaQA++ dynamictrim adaptor_trimmed/*.fastq.gz -d trim
+    ls trim
+```
+This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed, and put the outputs in $RNAWORKING/trim	
+Optional exercise: Compare the FastQC reports for fastq files before and after trimming.
+
+```
+    mkdir $RNAWORKING/sort
+    SolexaQA++ lengthsort *1.fastq.trimmed.gz *2.fastq.trimmed.gz -d sort
+    ls sort
+```
+These files have now had adaptors removed, have been trimmed by quality, had reads <25bp and unpaired reads removed. These files will be used for downstream analysis.
 
 
 | [[Previous Section|PreAlignment-QC]] | [[This Section|Adapter Trim]] | [[Next Section|Alignment]] |
