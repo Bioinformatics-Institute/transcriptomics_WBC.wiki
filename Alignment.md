@@ -68,9 +68,6 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
 ```
     cd $RNAWORKING
     mkdir  hisat2
-    cd hisat2
-    mkdir UHR_R1 UHR_R2 UHR_R3 HBR_R1 HBR_R2 HBR_R3
-    cd $RNAWORKING
     
     for sample in HBR UHR
     do
