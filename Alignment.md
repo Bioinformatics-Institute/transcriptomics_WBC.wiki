@@ -26,8 +26,14 @@ Extra options specified below:
 
 
 ##TopHat alignment
-````
+
+Tophat expects the fasta file that a bowtie2 index was derived from to be in the same folder as the index. Let's put it there, otherwise Tophat will waste time recreating it every time.
+
+Then we will run a loop as before, which will run 6 Tophat runs on the 6 paired FASTQ files to produce 6 directories with a SAM (mapping) file output.
+
+````    
     cd $RNAWORKING
+    cp fasta/chr22_ERCC92.fa index/bwt2/chr22_ERCC92.fa
 
     mkdir tophat
 
