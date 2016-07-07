@@ -46,7 +46,7 @@ Then we will run a loop as before, which will run 6 Tophat runs on the 6 paired 
 
         done
     done
-
+````
 
 
 Note: in the above alignments, we are treating each library as an independent data set.  If you had multiple lanes of data for a single library, you would want to align them all together in one TopHat command
