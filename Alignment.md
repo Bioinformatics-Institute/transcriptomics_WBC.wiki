@@ -74,12 +74,14 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
     for sample in HBR UHR
     do
         for rep in 1 2 3
-        do    
+        do
+
 	hisat2 -p 2 -x index/hisat2/chr22_ERCC92 --known-splicesite-infile index/hisat2/splicesites.txt --dta-cufflinks --rna-strandness RF -1 final/${sample}_R${rep}_1.fastq.gz -2 final/${sample}_R${rep}_2.fastq.gz -S hisat2/${sample}_R${rep}.sam
 #Convert HISAT2 sam files to bam files (required for cufflinks)
         samtools view -b -S hisat2/${sample}_R${rep}.sam > hisat2/${sample}_R${rep}.bam
 #Now sort the HISAT2 bam files (also required for cufflinks)
         samtools sort hisat2/${sample}_R${rep}.bam -o hisat2/${sample}_R${rep}_sorted.bam
+
         done
     done
 ```
