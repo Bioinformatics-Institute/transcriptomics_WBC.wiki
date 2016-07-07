@@ -58,13 +58,14 @@ You can also use samtools merge to combine bam files after alignment. This is th
 TopHat generates a summary of the alignments in a text file next to the aligned BAM file.  The below command will print the summary for each alignment to the terminal.
 
 ```
-cat */align_summary.txt
+cat tophat/*/align_summary.txt
 ```
 
 ---
 ###Optional Alternative - HISAT2 alignment
 Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succeeded HISAT and TOPHAT2.
 
+```
     cd $RNAWORKING
     mkdir  hisat2
     cd hisat2
@@ -84,6 +85,7 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
 
         done
     done
+
 ```
 
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 alignment
