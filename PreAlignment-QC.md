@@ -46,6 +46,6 @@ This will pop up the GUI (Graphical User Interface) version of fastqc. In the GU
 
 
 
-| [[Previous Section|RNAseq-Data]] | [[This Section|PreAlignment-QC]]    | [[Next Section|Adapter-Trim]] |
+| [[Previous Section|RNAseq-Data]] | [[This Section|PreAlignment-QC]]    | [[Next Section|Preprocessing]] |
 |:--------------------------------:|:-----------------------------------:|:--------------------------:|
-| [[Data|RNAseq-Data]]             | [[Data QC|PreAlignment-QC]]         | [[Adapter Trim|Adapter-Trim]]    |
+| [[Data|RNAseq-Data]]             | [[Data QC|PreAlignment-QC]]         | [[Preprocessing|Preprocessing]]    |
