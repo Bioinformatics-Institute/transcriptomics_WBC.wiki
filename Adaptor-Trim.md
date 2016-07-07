@@ -40,31 +40,31 @@ We are simply going to remove adaptors and not use the trimming function (which 
 
 We can run flexbar on single files or two paired files simultaneously. To run on two paired files, we would run:
 ```
-# flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
+# flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_R1
 ```
 
-This would produce two files in the adaptor_trimmed directory, prefixed with UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22
-and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a simple nested loop, to run the command on all 12 files simultaneously.
+This would produce two files in the adaptor_trimmed directory, prefixed with UHR_R1
+and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a simple nested loop, to run the command on all 12 files simultaneously. The files also end up with much shorter and simpler names.
 
 ```
     for rep in 1 2 3
     do 
-        flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22
+        flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/HBR_R${rep}
     done
 
     for rep in 1 2 3
     do 
-        flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22
+        flexbar --adapter-min-overlap 7 --adapter-trim-end RIGHT --adapters $RNARAW/illumina_multiplex.fa --threads 2 --zip-output GZ --reads $RNARAW/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz --reads2 $RNARAW/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.gz --target adaptor_trimmed/UHR_R${rep}
     done
 
 ```
 The above command takes a bit of explaining. There are two sets of six sample files, prefixed with "UHR" and "HBR" (because they are from different tissue types). Within this set of 6 there are 3 reps, with the text "Rep1/2/3" in the filename. Within each rep there are left and right reads. So we can refer to the file using variables to represent the prefix and the rep number. Instead of the file:
 ```
-    #UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+    #UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
 ```
 We can call 3 files by using:
 ```
-    #UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+    #UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
 ```
 ..in a loop. 
 
@@ -84,9 +84,9 @@ Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (b
     mkdir $RNAWORKING/sort
     for rep in 1 2 3
     do 
-         SolexaQA++ lengthsort trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
+         SolexaQA++ lengthsort trim/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
 
-         SolexaQA++ lengthsort trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
+         SolexaQA++ lengthsort trim/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22_1.fastq.trimmed.gz trim/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22_2.fastq.trimmed.gz -d sort
     done
     ls sort
 ```
@@ -95,11 +95,11 @@ These files have now had adaptors removed, have been trimmed by quality, had rea
 ```
     for rep in 1 2 3
     do 
-        mv sort/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/UHR_R${rep}_L.fastq.gz
-        mv sort/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/UHR_R${rep}_R.fastq.gz
+        mv sort/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/UHR_R${rep}_L.fastq.gz
+        mv sort/UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/UHR_R${rep}_R.fastq.gz
 
-        mv sort/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/HBR_R${rep}_L.fastq.gz
-        mv sort/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/HBR_R${rep}_R.fastq.gz
+        mv sort/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz sort/HBR_R${rep}_L.fastq.gz
+        mv sort/HBR_Rep${rep}-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz sort/HBR_R${rep}_R.fastq.gz
     done
 
 ```
