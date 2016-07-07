@@ -99,8 +99,8 @@ These files have now had adaptors removed, have been trimmed by quality, had rea
     do
         for rep in 1 2 3
         do 
-        mv sort/${sample}_R{rep}_1.fastq.trimmed.paired.gz final/${sample}_R${rep}_1.fastq.gz
-        mv sort/${sample}_R{rep}_2.fastq.trimmed.paired.gz final/${sample}_R${rep}_2.fastq.gz
+        mv sort/${sample}_R${rep}_1.fastq.trimmed.paired.gz final/${sample}_R${rep}_1.fastq.gz
+        mv sort/${sample}_R${rep}_2.fastq.trimmed.paired.gz final/${sample}_R${rep}_2.fastq.gz
         done
     done
     rm -r $RNAWORKING/adaptor_trimmed
