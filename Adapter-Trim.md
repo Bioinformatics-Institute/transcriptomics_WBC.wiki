@@ -62,7 +62,7 @@ The above command takes a bit of explaining. There are two sets of six sample fi
 ```
     #UHR_Rep1_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
 ```
-We can call 6 files by using:
+We can call 3 files by using:
 ```
     #UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
 ```
