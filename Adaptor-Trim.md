@@ -84,12 +84,12 @@ Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (b
     mkdir $RNAWORKING/sort
     for rep in 1 2 3
     do 
-         SolexaQA++ lengthsort trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz --reads2 trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -d sort
+         SolexaQA++ lengthsort trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz trim/UHR_Rep${rep}_ERCC-Mix1_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -d sort
     done
 
     for rep in 1 2 3
     do 
-         SolexaQA++ lengthsort trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz --reads2 trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -d sort
+         SolexaQA++ lengthsort trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read1.fastq.trimmed.gz trim/HBR_Rep${rep}_ERCC-Mix2_Build37-ErccTranscripts-chr22.read2.fastq.trimmed.gz -d sort
     done
     ls sort
 ```
