@@ -71,16 +71,15 @@ We can call 3 files by using:
 ## SolexaQA dynamictrim and lengthsort
 
 We can use SolexaQA++ to trim reads by quality, remove reads below a minimum length, and discard reads without a mate.
-We will  run two subprograms of SolexaQA++: dynamictrim and lengthsort.
-
+We will  run two subprograms of SolexaQA++: dynamictrim and lengthsort. 
+This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed, and put the outputs in $RNAWORKING/trim.
 ```
     cd $RNAWORKING
     mkdir trim
     SolexaQA++ dynamictrim adaptor_trimmed/*.fastq.gz -d trim
     ls trim
 ```
-This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed, and put the outputs in $RNAWORKING/trim	
-
+Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (by default) removes reads that are below 25 bp, and removes unpaired reads (to a separate file, so you don't lose them). SolexaQA++ lengthsort requires both the left and right reads, but we can run the program on all the files using a wildcard (*).
 ```
     mkdir $RNAWORKING/sort
     SolexaQA++ lengthsort *1.fastq.trimmed.gz *2.fastq.trimmed.gz -d sort
