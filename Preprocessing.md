@@ -109,6 +109,6 @@ These files have now had adaptors removed, have been trimmed by quality, had rea
 
 ```
 
-| [[Previous Section|PreAlignment-QC]] | [[This Section|Preprocessing] | [[Next Section|Alignment]] |
+| [[Previous Section|PreAlignment-QC]] | [[This Section|Preprocessing]] | [[Next Section|Alignment]] |
 |:------------------------------------:|:--------------------------:|:--------------------------------------------:|
 | [[Data QC|PreAlignment-QC]]          | [[Preprocessing|Preprocessing]]    | [[Alignment|Alignment]]         |
