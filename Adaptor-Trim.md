@@ -80,7 +80,6 @@ We will  run two subprograms of SolexaQA++: dynamictrim and lengthsort.
     ls trim
 ```
 This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed, and put the outputs in $RNAWORKING/trim	
-Optional exercise: Compare the FastQC reports for fastq files before and after trimming.
 
 ```
     mkdir $RNAWORKING/sort
