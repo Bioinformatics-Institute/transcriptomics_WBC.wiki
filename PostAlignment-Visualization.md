@@ -3,19 +3,17 @@
 #2-iii. Alignment Visualization
 Before we can view our alignments in the IGV browser we need to index our BAM files.  We will use samtools index for this purpose.
 
-	cd $RNA_HOME
-	export RNA_ALIGN_DIR=$RNA_HOME/alignments/tophat/
-	echo $RNA_ALIGN_DIR
-	cd $RNA_ALIGN_DIR
+    for i in $(ls tophat)
+    do
+        samtools index tophat/$i/accepted_hits.bam tophat/$i/accepted_hits.bam.bai
+    done
+---
+###OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
+Create comparable files for the HISAT2 alignments
 
-First lets display the samtools index commands to be run (i.e. 'echo' the command that will be executed by unix find). You could copy and paste these commands to run them, or repeat the find command without the 'echo' as below
 
-	find $RNA_ALIGN_DIR*/accepted_hits.bam -exec echo samtools index {} \;
 
-Now run the index commands
-
-	find $RNA_ALIGN_DIR*/accepted_hits.bam -exec samtools index {} \;
-
+####END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 ---
 ###OPTIONAL ALTERNATIVE - Index STAR BAM files
 Create comparable files for the STAR alignments
@@ -27,17 +25,6 @@ Create comparable files for the STAR alignments
 	find $STAR_ALIGN_DIR*/Aligned.out.sorted.bam -exec samtools index {} \;
 
 ####END OF OPTIONAL ALTERNATIVE - Index STAR BAM files
----
-###OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
-Create comparable files for the HISAT2 alignments
-
-	cd $RNA_HOME
-	export HISAT2_ALIGN_DIR=$RNA_HOME/alignments/hisat2/
-	echo $HISAT2_ALIGN_DIR
-	cd $HISAT2_ALIGN_DIR
-	find $HISAT2_ALIGN_DIR*/Aligned.out.sorted.bam -exec samtools index {} \;
-
-####END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 ---
 
 ##Visualize alignments
