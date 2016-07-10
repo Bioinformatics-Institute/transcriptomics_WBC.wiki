@@ -11,7 +11,10 @@ Before we can view our alignments in the IGV browser we need to index our BAM fi
 ###OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 Create comparable files for the HISAT2 alignments
 
-
+    for i in $(ls hisat2/*_sorted.bam)
+    do
+        echo "samtools index $i $i.bai"
+    done
 
 ####END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 ---
