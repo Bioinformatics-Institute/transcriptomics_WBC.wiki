@@ -55,7 +55,7 @@ Run cufflinks on HISAT2 alignments instead of TopHat alignments.
 ```
     for i in $(ls hisat2/*_sorted.bam)
     do
-        cufflinks -p 2 -o hisat2/$i --library-type fr-firststrand --GTF annotation/genes_chr22_ERCC92.gtf --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check $i
+        cufflinks -p 2 -o cufflinks/$i/ --library-type fr-firststrand --GTF annotation/genes_chr22_ERCC92.gtf --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check $i
     done
 ```
 
