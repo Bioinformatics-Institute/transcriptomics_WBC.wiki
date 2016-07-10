@@ -13,7 +13,7 @@ Create comparable files for the HISAT2 alignments
 
     for i in $(ls hisat2/*_sorted.bam)
     do
-        echo "samtools index $i $i.bai"
+        samtools index $i $i.bai
     done
 
 ####END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
