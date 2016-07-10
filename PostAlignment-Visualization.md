@@ -32,7 +32,7 @@ Create comparable files for the STAR alignments
 
 ##Visualize alignments
 
-We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see (here)[https://en.wikipedia.org/wiki/Genome_browser]
+We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see [here|https://en.wikipedia.org/wiki/Genome_browser]
 
 ```
 igv -g fasta/chr22_ERCC92.fa tophat/HBR_R1/accepted_hits.bam,tophat/UHR_R1/accepted_hits.bam
