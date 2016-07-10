@@ -31,7 +31,13 @@ Create comparable files for the STAR alignments
 ---
 
 ##Visualize alignments
-Start IGV on your laptop. Load the UHR_ERCC-Mix1_ALL & HBR_ERCC-Mix2_ALL BAM files (accepted_hits.bam) in IGV. You can load the necessary files in IGV directly from your web accessible amazon workspace (see below) using 'File' -> 'Load from URL'. You may wish to customize the track names as you load them in to keep them straight. Do this by right-clicking on the alignment track and choosing 'Rename Track'. Note, you must replace '##' with your own amazon instance number (e.g., "##")).
+
+We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see (here)[https://en.wikipedia.org/wiki/Genome_browser]
+
+```
+igv -g fasta/chr22_ERCC92.fa tophat/HBR_R1/accepted_hits.bam,tophat/UHR_R1/accepted_hits.bam
+```
+
 
 **UHR Tophat alignment**
 http://__YOUR_IP_ADDRESS__/workspace/rnaseq/alignments/tophat/UHR_ERCC-Mix1_ALL/accepted_hits.bam
