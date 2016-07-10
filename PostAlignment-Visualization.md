@@ -32,18 +32,17 @@ Create comparable files for the STAR alignments
 
 ##Visualize alignments
 
-We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see [here|https://en.wikipedia.org/wiki/Genome_browser]
+We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see [here](https://en.wikipedia.org/wiki/Genome_browser) "Genome Browsers: WIKIPEDIA". We will use IGV, as it is small and fast to run. To open a mapping file and genome, you would use the following syntax:
 
+```
+    #igv -g YOUR_GENOME_HERE BAMFILE1.bam,BAMFILE2.bam etc
+
+```
+As a specific example, let's load the genome and the first replicate of each condition.
 ```
 igv -g fasta/chr22_ERCC92.fa tophat/HBR_R1/accepted_hits.bam,tophat/UHR_R1/accepted_hits.bam
 ```
-
-
-**UHR Tophat alignment**
-http://__YOUR_IP_ADDRESS__/workspace/rnaseq/alignments/tophat/UHR_ERCC-Mix1_ALL/accepted_hits.bam
-
-**HBR Tophat alignment**
-http://__YOUR_IP_ADDRESS__/workspace/rnaseq/alignments/tophat/HBR_ERCC-Mix2_ALL/accepted_hits.bam
+Remember that you can only load .bam files if they have been indexed (some genome browsers do this for you automatically). You can use hisat2 or tophat mappings. *You can't have a space between the .bam files, only a comma.*
 
 Go to an example gene locus on chr22:
 - e.g. *EIF3L*, *NDUFA6*, and *RBX1* have nice coverage
