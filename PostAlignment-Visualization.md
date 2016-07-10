@@ -42,7 +42,7 @@ As a specific example, let's load the genome and the first replicate of each con
 ```
 igv -g fasta/chr22_ERCC92.fa tophat/HBR_R1/accepted_hits.bam,tophat/UHR_R1/accepted_hits.bam
 ```
-Remember that you can only load .bam files if they have been indexed (some genome browsers do this for you automatically). You can use hisat2 or tophat mappings. *You can't have a space between the .bam files, only a comma.*
+Remember that you can only load .bam files if they have been indexed (some genome browsers do this for you automatically). You can use hisat2 or tophat mappings. **You can't have a space between the .bam files, only a comma.**
 
 Go to an example gene locus on chr22:
 - e.g. *EIF3L*, *NDUFA6*, and *RBX1* have nice coverage
