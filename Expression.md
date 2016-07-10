@@ -27,7 +27,7 @@ Extra options specified below:
 ```
     for i in $(ls tophat)
     do
-        cufflinks -p 2 -o cuffinks/$i --library-type fr-firststrand --GTF annotation/genes_chr22_ERCC92.gtf --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check tophat/$i/accepted_hits.bam
+        cufflinks -p 2 -o cufflinks/$i --library-type fr-firststrand --GTF annotation/genes_chr22_ERCC92.gtf --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check tophat/$i/accepted_hits.bam
     done
 ```
 
