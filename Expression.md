@@ -101,19 +101,21 @@ for sample in HBR UHR
 do
     for rep in 1 2 3
     do
-    htseq-count --format bam --order pos --mode intersection-strict --stranded reverse --minaqual 1 --type exon --idattr gene_id tophat/${sample}_R${rep}/accepted_hits.bam annotation/genes_chr22_ERCC92.gtf > htseq-count/tophat_ls${sample}_R${rep}_gene_read_counts.tsv
+    htseq-count --format bam --order pos --mode intersection-strict --stranded reverse --minaqual 1 --type exon --idattr gene_id tophat/${sample}_R${rep}/accepted_hits.bam annotation/genes_chr22_ERCC92.gtf > htseq-count/tophat_${sample}_R${rep}_gene_read_counts.tsv
     done
 done
 ```
 Or use hisat2 mappings:
 ```
-    for sample in HBR UHR
+cd $RNAWORKING
+mkdir -p htseq-count
+for sample in HBR UHR
+do
+    for rep in 1 2 3
     do
-        for rep in 1 2 3
-        do
-            htseq-count --format bam --order pos --mode intersection-strict --stranded reverse --minaqual 1 --type exon --idattr gene_id hisat2/${sample}_R${rep}_sorted.bam annotation/genes_chr22_ERCC92.gtf > htseq-count/hisat2_${sample}_R${rep}_gene_read_counts.tsv
-        done
+        htseq-count --format bam --order pos --mode intersection-strict --stranded reverse --minaqual 1 --type exon --idattr gene_id hisat2/${sample}_R${rep}_sorted.bam annotation/genes_chr22_ERCC92.gtf > htseq-count/hisat2_${sample}_R${rep}_gene_read_counts.tsv
     done
+done
 ```
 Merge results files into a single matrix for use in edgeR:
 
