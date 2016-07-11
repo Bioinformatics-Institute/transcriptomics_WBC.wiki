@@ -59,17 +59,15 @@ In this tutorial you will:
  * This is an alternative to using cufflinks/cuffmerge/cuffdiff to find differentially expressed genes
 
 First, create a mapping file to go from ENSG IDs (which htseq-count output) to Symbols:
+```
+mkdir edgeR
+perl -ne 'if ($_=~/gene_id\s\"(ENSG\S+)\"\;\sgene_name\s\"(\S+)\"\;/){print "$1\t$2\n";} elsif ($_=~/gene_id\s\"(ERCC\S+)\"/){print "$1\t$1\n";}' annotation/genes_chr22_ERCC92.gtf | sort | uniq > edgeR/ENSG_ID2Name.txt
+```
 
-	cd $RNA_HOME/refs/hg19/genes
-	perl -ne 'if ($_=~/gene_id\s\"(ENSG\S+)\"\;\sgene_name\s\"(\S+)\"\;/){print "$1\t$2\n";} elsif ($_=~/gene_id\s\"(ERCC\S+)\"/){print "$1\t$1\n";}' genes_chr22_ERCC92.gtf | sort | uniq > ENSG_ID2Name.txt
-
-Then, create a directory for results and launch R:
-
-	cd $RNA_HOME/
-	mkdir -p de/tophat_counts
-	cd de/tophat_counts
-	R
-	
+Then, launch Rstudio:
+```
+rstudio $RNASCRIPTS/edgeR.R
+```	
 A separate R tutorial file has been provided in the github repo for part 4 of the tutorial: [Tutorial_Module4_Part4_edgeR.R](https://github.com/griffithlab/rnaseq_tutorial/blob/master/scripts/Tutorial_Module4_Part4_edgeR.R). Run the R commands in this file.
 
 Once you have run the edgeR tutorial, compare the sigDE genes to those saved earlier from cuffdiff:
