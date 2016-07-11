@@ -28,7 +28,7 @@ mkdir cuffmerge
 ls cufflinks/*_R*/transcripts.gtf > cuffmerge/assembly_GTF_list.txt
 
 cuffmerge -p 2 -o cuffmerge -g annotation/genes_chr22_ERCC92.gtf -s fasta/chr22_ERCC92.fa cuffmerge/assembly_GTF_list.txt
-
+```
 ---
 ###OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for HISAT2
 Perform the merge step for HISAT2-alignment-based cufflinks output:
