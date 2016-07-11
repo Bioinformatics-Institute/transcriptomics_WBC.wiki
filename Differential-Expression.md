@@ -62,6 +62,28 @@ cuffdiff -p 8 -L UHR,HBR -o cuffdiff --library-type fr-firststrand --frag-len-me
 ```
 ---
 
+##edgeR Analysis		
+
+In this tutorial you will:
+
+* Make use of the raw counts you generate above using htseq-count
+ * edgeR is a bioconductor package designed specifically for differential expression of count-based RNA-seq data
+ * This is an alternative to using cufflinks/cuffmerge/cuffdiff to find differentially expressed genes
+
+First, create a mapping file to go from ENSG IDs (which htseq-count output) to Symbols:
+```
+mkdir edgeR
+perl -ne 'if ($_=~/gene_id\s\"(ENSG\S+)\"\;\sgene_name\s\"(\S+)\"\;/){print "$1\t$2\n";} elsif ($_=~/gene_id\s\"(ERCC\S+)\"/){print "$1\t$1\n";}' annotation/genes_chr22_ERCC92.gtf | sort | uniq > edgeR/ENSG_ID2Name.txt
+```
+
+Then, launch Rstudio:
+```
+rstudio $RNASCRIPTS/edgeR.R
+```
+
+---
+##OPTIONAL
+
 What does the raw output from Cuffdiff look like?
 
 	cd $RNA_HOME/de/tophat_cufflinks/ref_only
