@@ -130,31 +130,19 @@ join htseq-count/hisat2_HBR_R1_gene_read_counts.tsv htseq-count/hisat2_HBR_R2_ge
 ```
 Based on the above read counts, plot the linearity of the ERCC spike-in read counts versus the known concentration of the ERCC spike-in Mix:
 
-Let's get just the ERCC counts out of the final counts file.
+Let's make an output directory.
 
 ```
-# For the tophat derived file
-cat htseq-count/tophat_all_gene_read_counts.tsv| grep ERCC > htseq-count/tophat_ERCC_read_counts.tsv
-# For the hisat2 derived file
-cat htseq-count/hisat2_all_gene_read_counts.tsv| grep ERCC > htseq-count/hisat2_ERCC_read_counts.tsv
-```
-```
-cd $RNA_HOME/expression/tophat_counts
-wget http://genome.wustl.edu/pub/rnaseq/data/brain_vs_uhr_w_ercc/ERCC/ERCC_Controls_Analysis.txt
-cat ERCC_Controls_Analysis.txt
+cd $RNAWORKING
+mkdir -p erccdashboard
 
-wget https://raw.githubusercontent.com/griffithlab/rnaseq_tutorial/master/scripts/Tutorial_Module4_ERCC_expression.pl
-chmod +x Tutorial_Module4_ERCC_expression.pl
-./Tutorial_Module4_ERCC_expression.pl
-cat $RNA_HOME/expression/tophat_counts/ercc_read_counts.tsv
-
-wget https://raw.githubusercontent.com/griffithlab/rnaseq_tutorial/master/scripts/Tutorial_Module4_ERCC_expression.R
-chmod +x Tutorial_Module4_ERCC_expression.R
-./Tutorial_Module4_ERCC_expression.R ercc_read_counts.tsv
 ```
+Now we will open (in RStudio) the script "ERCCDashboard.R" from within the $RNASCRIPTS directory
+```
+rstudio $RNASCRIPTS/ERCCDashboard.R &
+```
+The & sign just means that the terminal will launch Rstudio and then go back to normal (and not wait for Rstudio to stop).
 
-To view the resulting figure, navigate to the below URL replacing __YOUR_IP_ADDRESS__ with your amazon instance IP address:
-* http://__YOUR_IP_ADDRESS__/workspace/rnaseq/expression/tophat_counts/Tutorial_Module4_ERCC_expression.pdf
 
 
 | [[Previous Section|PostAlignment-QC]] | [[This Section|Expression]] | [[Next Section|Differential-Expression]] |
