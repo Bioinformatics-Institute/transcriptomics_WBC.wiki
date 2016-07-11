@@ -21,19 +21,14 @@ Extra options specified below:
 
 Merge all 6 cufflinks results so that they will have the same set of transcripts for comparison purposes
 
-	cd $RNA_HOME/expression/tophat_cufflinks/ref_only/
-	ls -1 *Rep*ERCC*/transcripts.gtf > assembly_GTF_list.txt
-	cuffmerge -p 8 -o merged -g $RNA_HOME/refs/hg19/genes/genes_chr22_ERCC92.gtf -s $RNA_HOME/refs/hg19/bwt/chr22_ERCC92/ assembly_GTF_list.txt
+```
+cd $RNAWORKING
+mkdir cuffmerge
 
----
-###OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for STAR
-Perform the merge step for STAR-alignment-based cufflinks output:
+ls cufflinks/*_R*/transcripts.gtf > cuffmerge/assembly_GTF_list.txt
 
-	cd $RNA_HOME/expression/star_cufflinks/ref_only/
-	ls -1 *Rep*ERCC*/transcripts.gtf > assembly_GTF_list.txt
-	cuffmerge -p 8 -o merged -g $RNA_HOME/refs/hg19/genes/genes_chr22_ERCC92.gtf -s $RNA_HOME/refs/hg19/fasta/chr22_ERCC92/ assembly_GTF_list.txt
+cuffmerge -p 2 -o cuffmerge -g annotation/genes_chr22_ERCC92.gtf -s fasta/chr22_ERCC92.fa cuffmerge/assembly_GTF_list.txt
 
-####END OF OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for STAR
 ---
 ###OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for HISAT2
 Perform the merge step for HISAT2-alignment-based cufflinks output:
@@ -44,7 +39,15 @@ Perform the merge step for HISAT2-alignment-based cufflinks output:
 
 ####END OF OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for HISAT2
 ---
+###OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for STAR
+Perform the merge step for STAR-alignment-based cufflinks output:
 
+	cd $RNA_HOME/expression/star_cufflinks/ref_only/
+	ls -1 *Rep*ERCC*/transcripts.gtf > assembly_GTF_list.txt
+	cuffmerge -p 8 -o merged -g $RNA_HOME/refs/hg19/genes/genes_chr22_ERCC92.gtf -s $RNA_HOME/refs/hg19/fasta/chr22_ERCC92/ assembly_GTF_list.txt
+
+####END OF OPTIONAL ALTERNATIVE - Merge Cufflinks GTFs for STAR
+---
 Cuffdiff basic usage:
 ```
 cuffdiff [options] <transcripts.gtf> <sample1_hits.sam> <sample2_hits.sam> [... sampleN_hits.sam]
@@ -56,12 +59,11 @@ cuffdiff [options] <transcripts.gtf> <sample1_hits.sam> <sample2_hits.sam> [... 
 * '-L' tells cuffdiff the labels to use for samples
 
 Create necessary directories:
+```
+cd $RNAWORKING
+mkdir -p cuffquant
 
-	cd $RNA_HOME/
-	mkdir -p de/tophat_cufflinks/ref_only
-	cd $RNA_HOME/alignments/tophat/
-
-Generate the cuffquant binary format files for cuffdiff
+## Generate the cuffquant binary format files for cuffdiff
 
 	cuffquant -p 8 --library-type fr-firststrand --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check -o UHR_Rep1_ERCC-Mix1 $RNA_HOME/expression/tophat_cufflinks/ref_only/merged/merged.gtf UHR_Rep1_ERCC-Mix1/accepted_hits.bam
 	cuffquant -p 8 --library-type fr-firststrand --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check -o UHR_Rep2_ERCC-Mix1 $RNA_HOME/expression/tophat_cufflinks/ref_only/merged/merged.gtf UHR_Rep2_ERCC-Mix1/accepted_hits.bam
