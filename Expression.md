@@ -119,10 +119,25 @@ done
 ```
 Merge results files into a single matrix for use in edgeR:
 
-	join UHR_Rep1_ERCC-Mix1/gene_read_counts_table.tsv UHR_Rep2_ERCC-Mix1/gene_read_counts_table.tsv | join - UHR_Rep3_ERCC-Mix1/gene_read_counts_table.tsv | join - HBR_Rep1_ERCC-Mix2/gene_read_counts_table.tsv | join - HBR_Rep2_ERCC-Mix2/gene_read_counts_table.tsv | join - HBR_Rep3_ERCC-Mix2/gene_read_counts_table.tsv > gene_read_counts_table_all.tsv
+```
+# Merge htseq-count outputs derived from tophat BAM files
 
+join htseq-count/tophat_HBR_R1_gene_read_counts.tsv htseq-count/tophat_HBR_R2_gene_read_counts.tsv | join - htseq-count/tophat_HBR_R3_gene_read_counts.tsv | join - htseq-count/tophat_UHR_R1_gene_read_counts.tsv | join - htseq-count/tophat_UHR_R2_gene_read_counts.tsv | join - htseq-count/tophat_UHR_R3_gene_read_counts.tsv > htseq-count/tophat_all_gene_read_counts.tsv
+
+# Merge htseq-count outputs derived from hisat2 BAM files
+
+join htseq-count/hisat2_HBR_R1_gene_read_counts.tsv htseq-count/hisat2_HBR_R2_gene_read_counts.tsv | join - htseq-count/hisat2_HBR_R3_gene_read_counts.tsv | join - htseq-count/hisat2_UHR_R1_gene_read_counts.tsv | join - htseq-count/hisat2_UHR_R2_gene_read_counts.tsv | join - htseq-count/hisat2_UHR_R3_gene_read_counts.tsv > htseq-count/hisat2_all_gene_read_counts.tsv
+```
 Based on the above read counts, plot the linearity of the ERCC spike-in read counts versus the known concentration of the ERCC spike-in Mix:
 
+Let's get just the ERCC counts out of the final counts file.
+
+```
+# For the tophat derived file
+cat htseq-count/tophat_all_gene_read_counts.tsv| grep ERCC > htseq-count/tophat_ERCC_read_counts.tsv
+# For the hisat2 derived file
+cat htseq-count/hisat2_all_gene_read_counts.tsv| grep ERCC > htseq-count/hisat2_ERCC_read_counts.tsv
+```
 ```
 cd $RNA_HOME/expression/tophat_counts
 wget http://genome.wustl.edu/pub/rnaseq/data/brain_vs_uhr_w_ercc/ERCC/ERCC_Controls_Analysis.txt
