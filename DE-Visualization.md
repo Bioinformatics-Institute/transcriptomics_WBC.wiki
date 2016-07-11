@@ -7,7 +7,8 @@ The output of cuffdiff can be directly loaded into the R/BioConductor package to
 Launch the provided R script with Rstudio:
 ```
 rstudio $RNASCRIPTS/cummeRbund.R
-```	
+```
+	
 	
 | [[Previous Section|Differential-Expression]]        | [[This Section|DE-Visualization]]     | [[Next Section|Reference-Guided-Transcript-Assembly]] |
 |:---------------------------------------------------:|:------------------------------------:|:-------------------------------------------------------------------:|
