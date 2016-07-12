@@ -84,11 +84,11 @@ Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (b
 ```
 The above command takes a bit of explaining. There are two sets of six sample files, prefixed with "UHR" and "HBR" (because they are from different tissue types). Within this set of 6 there are 3 reps, with the text "R1/2/3" in the filename. Within each rep there are left and right reads. So we can refer to the file using variables to represent the prefix and the rep number. Instead of the file:
 ```
-    #UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+    #HBR_R1_1.fastq.trimmed.gz
 ```
-We can call 3 files by using:
+We can call 6 files by using:
 ```
-    #UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+    #${sample}_R${rep}_1.fastq.trimmed.gz
 ```
 ..in a loop. 
 
