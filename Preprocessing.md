@@ -63,6 +63,23 @@ and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the 
 
 We can use SolexaQA++ to trim reads by quality, remove reads below a minimum length, and discard reads without a mate.
 We will  run two subprograms of SolexaQA++: dynamictrim and lengthsort. 
+
+To obtain help on the program and a list of options on the command-line, enter:
+```
+# SolexaQA++ and subprograms help
+SolexaQA++
+
+SolexaQA++ analysis
+
+SolexaQA++ dynamictrim
+
+SolexaQA++ lengthsort
+
+# Fastqc help
+fastq --help
+
+```
+
 This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed, and put the outputs in $RNAWORKING/trim.
 ```
     cd $RNAWORKING
