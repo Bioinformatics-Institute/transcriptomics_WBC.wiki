@@ -58,7 +58,7 @@ done
 ```
 Perform UHR vs. HBR comparison, using all replicates, for known (reference only mode) transcripts:
 ```
-cuffdiff -p 8 -L UHR,HBR -o cuffdiff --library-type fr-firststrand --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check cuffmerge/merged.gtf cuffquant/UHR_R1/abundances.cxb,cuffquant/UHR_R2/abundances.cxb,cuffquant/UHR_R3/abundances.cxb cuffquant/HBR_R1/abundances.cxb,cuffquant/HBR_R1/abundances.cxb,cuffquant/HBR_R3/abundances.cxb
+cuffdiff -p 2 -L UHR,HBR -o cuffdiff --library-type fr-firststrand --frag-len-mean 262 --frag-len-std-dev 80 --no-update-check cuffmerge/merged.gtf cuffquant/UHR_R1/abundances.cxb,cuffquant/UHR_R2/abundances.cxb,cuffquant/UHR_R3/abundances.cxb cuffquant/HBR_R1/abundances.cxb,cuffquant/HBR_R1/abundances.cxb,cuffquant/HBR_R3/abundances.cxb
 ```
 ---
 
