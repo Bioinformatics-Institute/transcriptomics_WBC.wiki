@@ -58,15 +58,6 @@ and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the 
     done
 
 ```
-The above command takes a bit of explaining. There are two sets of six sample files, prefixed with "UHR" and "HBR" (because they are from different tissue types). Within this set of 6 there are 3 reps, with the text "Rep1/2/3" in the filename. Within each rep there are left and right reads. So we can refer to the file using variables to represent the prefix and the rep number. Instead of the file:
-```
-    #UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
-```
-We can call 3 files by using:
-```
-    #UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
-```
-..in a loop. 
 
 ## SolexaQA dynamictrim and lengthsort
 
@@ -91,6 +82,16 @@ Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (b
     done
     ls sort
 ```
+The above command takes a bit of explaining. There are two sets of six sample files, prefixed with "UHR" and "HBR" (because they are from different tissue types). Within this set of 6 there are 3 reps, with the text "Rep1/2/3" in the filename. Within each rep there are left and right reads. So we can refer to the file using variables to represent the prefix and the rep number. Instead of the file:
+```
+    #UHR_Rep1-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+```
+We can call 3 files by using:
+```
+    #UHR_Rep${rep}-Mix1_Build37-ErccTranscripts-chr22.read1.fastq.gz
+```
+..in a loop. 
+
 These files have now had adaptors removed, have been trimmed by quality, had reads <25bp and unpaired reads removed. These files will be used for downstream analysis. However you've probably noticed the names becoming long and unwieldy again. Long names can be useful; for example, the name tells us which ERCC mix was used. We're also leaving a trail of intermediate files and folders behind us (which can be useful in some circumstances). Let's get our final files and put them in a separate directory, and clean up behind us:
 
 ```
