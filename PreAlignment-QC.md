@@ -18,6 +18,22 @@ Make an output directory, run FastQC on a fastq file, and view the outputs in Fi
 Another useful QC program is SolexaQA++ (which can also do various trimming steps).
 * http://solexaqa.sourceforge.net/
 
+To obtain help on the program and a list of options on the command-line, enter:
+```
+# SolexaQA++ and subprograms help
+SolexaQA++
+
+SolexaQA++ analysis
+
+SolexaQA++ dynamictrim
+
+SolexaQA++ lengthsort
+
+# Fastqc help
+fastq --help
+
+```
+
 Make an output directory, run SolexaQA++ on a fastq file, and view some PDF outputs in a file browser window:
 ```
     mkdir solexaqa
