@@ -44,7 +44,7 @@ We can run flexbar on single files or two paired files simultaneously. To run on
 ```
 
 This would produce two files in the adaptor_trimmed directory, prefixed with UHR_R1
-and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a simple nested loop, to run the command on all 12 files simultaneously. The files also end up with much shorter and simpler names.
+and with _1.fastq.gz or _2.fastq.gz at the end, depending on whether it was the left or right read. However, we are going to use a loop, to run the command on all 12 files simultaneously. The files also end up with much shorter and simpler names.
 
 ```
     for rep in 1 2 3
