@@ -70,7 +70,7 @@ This will run SolexaQA++ dynamictrim on the files we previously adaptor trimmed,
     SolexaQA++ dynamictrim adaptor_trimmed/*.fastq.gz -d trim
     ls trim
 ```
-Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (by default) removes reads that are below 25 bp, and removes unpaired reads (to a separate file, so you don't lose them). SolexaQA++ lengthsort requires both the left and right reads, but we can run the program on all the files using a wildcard (*).
+Now we will run SolexaQA++ lengthsort on the trimmed output files. Lengthsort (by default) removes reads that are below 25 bp, and removes unpaired reads (to a separate file, so you don't lose them). SolexaQA++ lengthsort requires both the left and right reads, but we can run the program on all the files using a nested loop.
 ```
     mkdir $RNAWORKING/sort
     for sample in HBR UHR 
