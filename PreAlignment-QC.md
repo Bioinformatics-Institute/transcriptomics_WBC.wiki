@@ -30,7 +30,7 @@ SolexaQA++ dynamictrim
 SolexaQA++ lengthsort
 
 # Fastqc help
-fastq --help
+fastqc --help
 
 ```
 
