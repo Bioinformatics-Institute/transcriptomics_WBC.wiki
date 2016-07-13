@@ -32,6 +32,6 @@ Create reference and splice site index files for use with HISAT2
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
 ---
 
-| [[Previous Section|Annotation]] | [[This Section|Indexing]]   | [[Next Section|RNAseq-Data]] |
+| [[Previous Section|Annotations-and-Genomes]] | [[This Section|Indexing]]   | [[Next Section|RNAseq-Data]] |
 |:-------------------------------:|:---------------------------:|:----------------------------:|
-| [[Annotations|Annotation]]       | [[Indexing|Indexing]]       | [[Data|RNAseq-Data]]         |
+| [[Annotations-and-Genomes|Annotations-and-Genomes]]       | [[Indexing|Indexing]]       | [[Data|RNAseq-Data]]         |
