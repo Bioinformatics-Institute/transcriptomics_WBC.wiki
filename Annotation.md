@@ -5,6 +5,19 @@
 
 In this tutorial we will use annotations obtained from Illuminas iGenomes for chromosome 22 only. For time reasons, these are prepared for you and made available on or FTP site. But you should get familiar with sources of gene annotations for RNA-seq analysis. 
 
+Copy the genome to the working directory
+
+    cd $RNAWORKING
+    mkdir fasta
+    tar -xzvf $RNARAW/chr22_ERCC92.tar.gz --directory fasta
+    ls fasta
+
+To examine the genome, try
+    
+    cat fasta/chr22_ERCC92.fa | less
+
+Remember to use `q` to exit `less`.
+
 Copy the gene annotation files to the working directory. 
 	
     mkdir annotation
