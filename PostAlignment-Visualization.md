@@ -49,6 +49,6 @@ Try to find a variant position in the RNAseq data:
 
 
 
-| [[Previous Section|Alignment]] | [[This Section|PostAlignment-Visualization]]  | [[Next Section|PostAlignment-QC]] |
+| [[Previous Section|Alignment]] | [[This Section|PostAlignment-Visualization]]  | [[Next Section|Expression]]  |
 |:---------------------------------:|:---------------------------------------------:|:---------------------------------:|
-| [[Alignment|Alignment]]              | [[Alignment Visualization|PostAlignment-Visualization]] | [[Alignment QC|PostAlignment-QC]]      |
+| [[Alignment|Alignment]]              | [[Alignment Visualization|PostAlignment-Visualization]] | [[Expression|Expression]]       |
