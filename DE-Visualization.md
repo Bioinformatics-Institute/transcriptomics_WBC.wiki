@@ -8,8 +8,9 @@ Launch the provided R script with Rstudio:
 ```
 rstudio $RNASCRIPTS/cummeRbund.R
 ```
+
+That's the end of the prepared material for this workshop. Thanks for participating!
 	
-	
-| [[Previous Section|Differential-Expression]]        | [[This Section|DE-Visualization]]     | [[Next Section|Reference-Guided-Transcript-Assembly]] |
-|:---------------------------------------------------:|:------------------------------------:|:-------------------------------------------------------------------:|
-| [[Differential Expression|Differential-Expression]] | [[DE Visualization|DE-Visualization]] | [[Ref Guided|Reference-Guided-Transcript-Assembly]]  |
+| [[Previous Section|Differential-Expression]]        | [[This Section|DE-Visualization]]   |
+|:---------------------------------------------------:|:------------------------------------:|
+| [[Differential Expression|Differential-Expression]] | [[DE Visualization|DE-Visualization]] | 
