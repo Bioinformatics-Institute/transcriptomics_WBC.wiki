@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 2](Images/RNA-seq_Flowchart2.png)
 
-#1-iv. Indexing
+#1-ii. Indexing
 
 Indexes are small files that allow faster access to other large files, like genomes and mapping files.
 
