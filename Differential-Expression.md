@@ -86,32 +86,32 @@ rstudio $RNASCRIPTS/edgeR.R
 
 What does the raw output from Cuffdiff look like?
 
-	cd $RNA_HOME/de/tophat_cufflinks/ref_only
-	ls -l
-	head isoform_exp.diff
-	grep -P "gene_id|OK" isoform_exp.diff | cut -f 2-6,8-10,12 | sort -k 9,9 | less -S
+	cd $RNAWORKING
+	ls -l cuffdiff
+	head cuffdiff/isoform_exp.diff
+	grep -P "gene_id|OK" cuffdiff/isoform_exp.diff | cut -f 2-6,8-10,12 | sort -k 9,9 | less -S
 
 Press 'q' to exit the 'less' display
 
 How many genes are there on this chromosome?
 
-	grep -v gene_id gene_exp.diff | wc -l
+	grep -v gene_id cuffdiff/gene_exp.diff | wc -l
 
 How many were detected above 0 in UHR or HBR (take the sum of expression values for both and check for greater than 0)?
 
-	grep -v gene_id gene_exp.diff | perl -ne '@line=split("\t", $_); $sum=$line[7]+$line[8]; if ($sum > 0){print "$sum\n";}' | wc -l
+	grep -v gene_id cuffdiff/gene_exp.diff | perl -ne '@line=split("\t", $_); $sum=$line[7]+$line[8]; if ($sum > 0){print "$sum\n";}' | wc -l
 
 How many differentially expressed genes were found on this chromosome (p-value < 0.05)?
 
-	grep -v gene_id gene_exp.diff | cut -f 12 | perl -ne 'if ($_ < 0.05){print "$_"}' | wc -l
+	grep -v gene_id cuffdiff/gene_exp.diff | cut -f 12 | perl -ne 'if ($_ < 0.05){print "$_"}' | wc -l
 
 Display the top 20 DE genes. Look at some of those genes in IGV - do they make sense?
 
-	grep -P "OK|gene_id" gene_exp.diff | sort -k 12n,12n | head -n 20 | cut -f 3,5,6,8,9,10,12,13,14
+	grep -P "OK|gene_id" cuffdiff/gene_exp.diff | sort -k 12n,12n | head -n 20 | cut -f 3,5,6,8,9,10,12,13,14
 
 Save all genes with P<0.05 to a new file.
 
-	grep -P "OK|gene_id" gene_exp.diff | sort -k 12n,12n | cut -f 3,5,6,8,9,10,12,13,14 | perl -ne '@data=split("\t", $_); if ($data[6]<=0.05){print;}' > DE_genes.txt
+	grep -P "OK|gene_id" cuffdiff/gene_exp.diff | sort -k 12n,12n | cut -f 3,5,6,8,9,10,12,13,14 | perl -ne '@data=split("\t", $_); if ($data[6]<=0.05){print;}' > cuffdiff/DE_genes.txt
 
 | [[Previous Section|Expression]] | [[This Section|Differential-Expression]]            | [[Next Section|DE-Visualization]] |
 |:-------------------------------:|:---------------------------------------------------:|:-----------------------------------------:|
