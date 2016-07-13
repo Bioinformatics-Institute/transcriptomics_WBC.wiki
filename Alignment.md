@@ -89,6 +89,6 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
 ---
 
 
-| [[Previous Section|Adapter-Trim]] | [[This Section|Alignment]] | [[Next Section|IGV-Tutorial]] |
+| [[Previous Section|Adapter-Trim]] | [[This Section|Alignment]] | [[Next Section|Postalignment-visualization]] |
 |:---------------------------------:|:--------------------------:|:-----------------------------:|
-| [[Adapter Trim|Adapter-Trim]]     | [[Alignment|Alignment]]    | [[IGV|IGV-Tutorial]] |
+| [[Adapter Trim|Adapter-Trim]]     | [[Alignment|Alignment]]    | [[Postalignment-visualization|Postalignment-visualization]] |
