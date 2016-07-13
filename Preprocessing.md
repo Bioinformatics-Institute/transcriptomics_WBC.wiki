@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 3](Images/RNA-seq_Flowchart3.png)
 
-1-v. Preprocessing
+#1-v. Preprocessing
 
 Use Flexbar to trim sequence adapter from the read FASTQ files.  The output of this step will be adaptor-trimmed FASTQ files for each data set.
 
