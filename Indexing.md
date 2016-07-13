@@ -2,15 +2,7 @@
 
 #1-iv. Indexing
 
-###Use `tar` and `gunzip` to extract some files you will need from $RNARAW into subdirectories
-
-    cd $RNAWORKING
-    mkdir fasta
-    tar -xzvf $RNARAW/chr22_ERCC92.tar.gz --directory fasta
-    ls fasta
-    mkdir annotation
-    gunzip -c $RNARAW/genes_chr22_ERCC92.gtf.gz > annotation/genes_chr22_ERCC92.gtf
-    ls annotation
+Indexes are small files that allow faster access to other large files, like genomes and mapping files.
 
 ###Create a bowtie2 index
 
