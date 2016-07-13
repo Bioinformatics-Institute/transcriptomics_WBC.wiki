@@ -31,14 +31,6 @@ Create reference and splice site index files for use with HISAT2
 
 ####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
 ---
-###OPTIONAL ALTERNATIVE - STAR indexes (~30 minutes!!)
-Create index files for use with STAR
-
-    mkdir index/star
-    STAR --runMode genomeGenerate --genomeDir index/star --genomeFastaFiles $RNAWORKING/fasta/chr22_ERCC92.fa --runThreadN 2 --sjdbGTFfile $RNAWORKING/annotation/genes_chr22_ERCC92.gtf --sjdbOverhang 100
-
-####END OF OPTIONAL ALTERNATIVE - STAR indexes
----
 
 | [[Previous Section|Annotation]] | [[This Section|Indexing]]   | [[Next Section|RNAseq-Data]] |
 |:-------------------------------:|:---------------------------:|:----------------------------:|
