@@ -1,3 +1,13 @@
+__Welcome to Winter Bootcamp: Transcriptomics__
+
+In this one-day workshop, we will go through analysis of a reference-based RNAseq gene expression experiment.
+We will:
+* Examine our reference genome and annotations
+* Assess the quality of your data and remove adaptors and poor quality reads
+* Map reads to a reference genome and visualise the mapping in a browser
+* Assess ERCC spike-in controls
+* Examine gene expression and differential expression
+
 This tutorial forked from
 
 ###Informatics for RNA-seq: A web resource for analysis on the cloud  
