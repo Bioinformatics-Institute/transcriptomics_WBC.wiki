@@ -1,4 +1,4 @@
-__Welcome to Winter Bootcamp: Transcriptomics__
+###Welcome to Winter Bootcamp: Transcriptomics
 
 In this one-day workshop, we will go through analysis of a reference-based RNAseq gene expression experiment.
 We will:
