@@ -25,6 +25,8 @@ We are grateful to the following people for past and ongoing contributions to th
 - Elaine R Mardis (McDonnell Genome Institute, Washington University School of Medicine)
 - All of the students that have taken our RNA-seq courses through [CBW](http://bioinformatics.ca/workshops/current) or [CSHL](http://meetings.cshl.edu/courses.html)
 
+ERCC Section and extensive modifications made by Dan Jones  (dan.jones at auckland.ac.nz)
+
 | Previous Section        | [[This Section|Authors]]    | [[Next Section|Citation]] |
 |:-----------------------:|:---------------------------:|:-----------------------:|
 |                         | [[Authors|Authors]]         | [[Citation|Citation]]       |
