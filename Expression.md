@@ -145,6 +145,6 @@ The & sign just means that the terminal will launch Rstudio and then go back to 
 
 
 
-| [[Previous Section|PostAlignment-QC]] | [[This Section|Expression]] | [[Next Section|Differential-Expression]] |
+| [[Previous Section|PostAlignment-Visualization]] | [[This Section|Expression]] | [[Next Section|Differential-Expression]] |
 |:-------------------------------------:|:---------------------------:|:--------------------------------------------------------:|
-| [[Alignment QC|PostAlignment-QC]]     | [[Expression|Expression]]   | [[Differential Expression|Differential-Expression]] |
+| [[PostAlignment-Visualization|PostAlignment-Visualization]]     | [[Expression|Expression]]   | [[Differential Expression|Differential-Expression]] |
