@@ -35,6 +35,6 @@ View 10 lines from approximately the middle of this file
 Note: Instead of the above, you might consider getting reference genomes and associated annotations from UCSC. e.g., http://hgdownload.cse.ucsc.edu/goldenPath/hg19/chromosomes/.
 Wherever you get them from, the names of your reference sequences (chromosomes) must those matched in your annotation gtf files (described in the next section).
 
-| [[Previous Section|Installation]] | [[This Section|Reference-Genome]]      | [[Next Section|Annotation]] |
+| [[Previous Section|Installation]] | [[This Section|Reference-Genome]]      | [[Next Section|Annotations-and-Genomes]] |
 |:---------------------------------:|:--------------------------------------:|:---------------------------:|
-| [[Installation|Installation]]     | [[Reference Genomes|Reference-Genome]] | [[Annotations|Annotation]]   |
+| [[Installation|Installation]]     | [[Reference Genomes|Reference-Genome]] | [[Annotations-and-Genomes|Annotations-and-Genomes]]   |
