@@ -18,6 +18,20 @@ To examine the genome, try
 
 Remember to use `q` to exit `less`.
 
+View the first 10 lines of this file
+
+	head fasta/chr22_ERCC92.fa
+	
+How many lines and characters are in this file?
+
+	wc fasta/chr22_ERCC92.fa
+
+View 10 lines from approximately the middle of this file
+
+	head -n 425000 fasta/chr22_ERCC92.fa | tail
+
+---
+
 Copy the gene annotation files to the working directory. 
 	
     mkdir annotation
