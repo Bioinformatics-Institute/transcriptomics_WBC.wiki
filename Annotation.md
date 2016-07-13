@@ -7,21 +7,19 @@ In this tutorial we will use annotations obtained from Illuminas iGenomes for ch
 
 Copy the gene annotation files to the working directory. 
 	
-	cd $RNA_HOME/refs/hg19/
-	mkdir genes
-	cd genes
-	wget http://genome.wustl.edu/pub/rnaseq/data/brain_vs_uhr_w_ercc/downsampled_5pc_chr22/genes_chr22_ERCC92.gtf.gz
-	gunzip genes_chr22_ERCC92.gtf.gz
+    mkdir annotation
+    gunzip -c $RNARAW/genes_chr22_ERCC92.gtf.gz > annotation/genes_chr22_ERCC92.gtf
+    ls annotation
 
 Take a look at the contents of the gtf file. Press 'q' to exit the 'less' display.
 
-	less -p start_codon -S genes_chr22_ERCC92.gtf
+	cat annotation/genes_chr22_ERCC92.gtf | less
 	
 How many unique gene IDs are in the .gtf file?
 
 We can use a perl command-line command to find out:
 
-	perl -ne 'if ($_ =~ /(gene_id\s\"ENSG\w+\")/){print "$1\n"}' genes_chr22_ERCC92.gtf | sort | uniq | wc -l
+	perl -ne 'if ($_ =~ /(gene_id\s\"ENSG\w+\")/){print "$1\n"}' annotation/genes_chr22_ERCC92.gtf | sort | uniq | wc -l
 	
 * Using perl -ne '' will execute the code between single quotes, on the .gtf file, line-by-line.
 * The $_ variable holds the contents of each line.
@@ -33,7 +31,7 @@ We can use a perl command-line command to find out:
 
 Now view the structure of a single transcript in GTF format. Press 'q' to exit the 'less' display when you are done.
 
-	grep ENST00000342247 genes_chr22_ERCC92.gtf | less -p "exon\s" -S
+	grep ENST00000342247 annotation/genes_chr22_ERCC92.gtf | less -p "exon\s" -S
 
 To learn more, see:
 * http://perldoc.perl.org/perlre.html#Regular-Expressions
