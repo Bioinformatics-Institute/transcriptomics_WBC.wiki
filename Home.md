@@ -10,4 +10,4 @@ Malachi Griffith\*, Jason R. Walker, Nicholas C. Spies, Benjamin J. Ainscough, O
 \*To whom correspondence should be addressed: 
 E-mail: mgriffit[AT]genome.wustl.edu, ogriffit[AT]genome.wustl.edu
 
-Modified by Dan Jones (ERCC section, recoding)
+Substantially modified by Dan Jones (ERCC section, recoding, new environment)
