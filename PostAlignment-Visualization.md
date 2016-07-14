@@ -37,7 +37,9 @@ Go to an example gene locus on chr22:
 - e.g. *EIF3L*, *NDUFA6*, and *RBX1* have nice coverage
 - e.g. *SULT4A1* and *GTSE1* are differentially expressed. Are they up-regulated or down-regulated in the brain (HBR) compared to cancer cell lines (UHR)?
 - Mouse over some reads and use the read group (RG) flag to determine which replicate the reads come from. What other details can you learn about each read and its alignment to the reference genome.
-
+```
+igv -g fasta/chr22_ERCC92.fa tophat/HBR_R1/accepted_hits.bam,tophat/UHR_R1/accepted_hits.bam,annotation/genes_chr22_ERCC92.gtf
+```
 ---
 
 ### Exercise
