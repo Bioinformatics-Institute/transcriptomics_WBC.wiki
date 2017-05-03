@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 2](Images/RNA-seq_Flowchart2.png)
 
-#1-iv. Pre-Alignment QC
+# 1-iv. Pre-Alignment QC
 
 You can use FastQC to get a sense of your data quality before alignment:
 * http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
@@ -41,7 +41,7 @@ Make an output directory, run SolexaQA++ on a fastq file, and view some PDF outp
     gnome-open solexaqa
 ```
 ---
-##PRACTICAL EXERCISE 3
+## PRACTICAL EXERCISE 3
 
 Assignment: Run FASTQC or SolexaQA++ on one of the additional fastq files. 
 
