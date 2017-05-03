@@ -1,10 +1,10 @@
 ![RNA-seq Flowchart - Module 2](Images/RNA-seq_Flowchart2.png)
 
-#1-ii. Indexing
+# 1-ii. Indexing
 
 Indexes are small files that allow faster access to other large files, like genomes and mapping files.
 
-###Create a bowtie2 index
+### Create a bowtie2 index
 
 Create a bowtie index for chr22 and the ERCC spike-in sequences and write it to a 'index/bwt2' sub-directory:
 
@@ -22,7 +22,7 @@ To create an index for the full hg19 genome instead of just chr22 you would do t
 ```
 
 ---
-####OPTIONAL ALTERNATIVE - HISAT2 indexes
+#### OPTIONAL ALTERNATIVE - HISAT2 indexes
 Create reference and splice site index files for use with HISAT2
 
     cd $RNAWORKING
@@ -31,7 +31,7 @@ Create reference and splice site index files for use with HISAT2
     extract_splice_sites.py annotation/genes_chr22_ERCC92.gtf > index/hisat2/splicesites.txt
     ls index/hisat2
 
-####END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
+#### END OF OPTIONAL ALTERNATIVE - HISAT2 indexes
 ---
 
 | [[Previous Section|Annotations-and-Genomes]] | [[This Section|Indexing]]   | [[Next Section|RNAseq-Data]] |
