@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 3](Images/RNA-seq_Flowchart3.png)
 
-#2-i. Alignment
+# 2-i. Alignment
 Use Bowtie2/Tophat2 to align all pairs of read files to the genome.  The output of this step will be a SAM/BAM file for each data set.
 
 Refer to TopHat manual and tutorial for a more detailed explanation:
@@ -25,7 +25,7 @@ Extra options specified below:
  * Note that the '-G' option for TopHat has a different meaning than the '-G' option of Cufflinks that we will use in step 9 later
 
 
-##TopHat alignment
+## TopHat alignment
 
 Tophat expects the fasta file that a bowtie2 index was derived from to be in the same folder as the index. Let's put it there, otherwise Tophat will waste time recreating it every time.
 
@@ -54,7 +54,7 @@ Similarly you might combine technical replicates into a single alignment run (pe
 To combine multiple lanes, you would provide all the read1 files as a comma separated list, followed by a space, and then all read2 files as a comma separated list (where both lists have the same order):
 You can also use samtools merge to combine bam files after alignment. This is the approach we will take.
 
-###TopHat Alignment Summary
+### TopHat Alignment Summary
 TopHat generates a summary of the alignments in a text file next to the aligned BAM file.  The below command will print the summary for each alignment to the terminal.
 
 ```
@@ -62,7 +62,7 @@ cat tophat/*/align_summary.txt
 ```
 
 ---
-###Optional Alternative - HISAT2 alignment
+### Optional Alternative - HISAT2 alignment
 Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succeeded HISAT and TOPHAT2.
 
 ```
@@ -85,7 +85,7 @@ Perform alignments with HISAT2. HISAT2 uses a graph-based alignment and has succ
 
 ```
 
-####END OF OPTIONAL ALTERNATIVE - HISAT2 alignment
+#### END OF OPTIONAL ALTERNATIVE - HISAT2 alignment
 ---
 
 
