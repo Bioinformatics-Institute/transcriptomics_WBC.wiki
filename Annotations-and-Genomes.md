@@ -65,7 +65,7 @@ To learn more, see:
 * http://www.perl.com/pub/2004/08/09/commandline.html
 	
 	
-###Definitions:
+### Definitions:
 
 - Reference genome - The nucleotide sequence of the chromosomes of a species.  Genes are the functional units of a reference genome and gene annotations describe the structure of transcripts expressed from those gene loci.  
 
@@ -75,7 +75,7 @@ To learn more, see:
 http://genome.ucsc.edu/FAQ/FAQformat#format3
 http://genome.ucsc.edu/FAQ/FAQformat#format4
 	
-###The purpose of gene annotations (gtf file)
+### The purpose of gene annotations (gtf file)
 
 When running the TopHat/Cufflinks/CuffDiff pipeline, known gene/transcript annotations are used for several purposes:
 * During the TopHat alignment step, annotations may be provided as a .gtf file using the '-G' option.  TopHat will align reads against the transcriptome first followed by the reference genome.
@@ -84,11 +84,11 @@ When running the TopHat/Cufflinks/CuffDiff pipeline, known gene/transcript annot
 * During the Cufflinks step, a .gtf file can be used to 'guide' the assembly of novel transcripts (using the '-g' option).  Instead of assuming the known transcript models are correct, they are used as a guide and the resulting expression estimates will correspond to both known and novel/predicted transcripts.
 * During the Cuffdiff step, a .gtf file is used to determine the transcripts that will be examined for differential expression.  These may be known transcripts that you download from a public source or a .gtf of transcripts predicted by Cufflinks from the read data.
 	
-###Sources for obtaining gene annotation files formatted for TopHat/Cufflinks/Cuffdiff
+### Sources for obtaining gene annotation files formatted for TopHat/Cufflinks/Cuffdiff
 
 There are many possible sources of .gtf gene/transcript annotation files.  For example, from Ensembl, UCSC, RefSeq, etc.  Three options and related instructions for obtaining the gene annotation files are provided below.
 	
-####I. ILLUMINA IGENOMES.  
+#### I. ILLUMINA IGENOMES.  
 Formatted specifically for use with TopHat Cuffinks.  Based on UCSC, Refseq/NCBI, or Ensembl annotations.  Available for many species.  Bowtie indexed reference genome files are pre-computed for your convenience.  Download here:
 http://cole-trapnell-lab.github.io/cufflinks//igenome_table/index.html
 
@@ -113,11 +113,11 @@ Then, the files you would need for the workflow presented in this tutorial would
 * Reference genome (individual): Homo_sapiens/Ensembl/GRCh37/Sequence/Chromosomes/*.fa
 * Bowtie2 index: Homo_sapiens/Ensembl/GRCh37/Sequence/Bowtie2Index/genome.*
 	
-####II. ENSEMBL FTP SITE  
+#### II. ENSEMBL FTP SITE  
 Based on Ensembl annotations only.  Available for many species.
 http://useast.ensembl.org/info/data/ftp/index.html
 	
-####III. UCSC TABLE BROWSER  
+#### III. UCSC TABLE BROWSER  
 Based on UCSC annotations or several other possible annotation sources collected by UCSC. You might chose this option if you want to have a lot of flexibility in the annotations you obtain.  e.g. to grab only the transcripts from chromosome 22 as in the following example:
   * Open the following in your browser: http://genome.ucsc.edu/
   * Click 'Tables' at the top of the page.
