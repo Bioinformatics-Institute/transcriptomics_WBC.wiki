@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 3](Images/RNA-seq_Flowchart3.png)
 
-#1-v. Preprocessing
+# 1-v. Preprocessing
 
 Use Flexbar to trim sequence adapter from the read FASTQ files.  The output of this step will be adaptor-trimmed FASTQ files for each data set.
 
@@ -29,7 +29,7 @@ Extra options specified below:
 * '--pre-trim-right' trim a fixed number of bases at right read end. For example, to trim 5 bases at the right side of reads: --pre-trim-right 5
 * '--pre-trim-phred' trim based on phred quality value to deal with higher error rates towards the end of reads. For example, to trim the 3' end until quality offset value 30 or higher is reached, specify: --pre-trim-phred 30
 
-##Flexbar adaptor trimming
+## Flexbar adaptor trimming
 
 We are simply going to remove adaptors and not use the trimming function (which will be done later). First, set up some directories for output
 
