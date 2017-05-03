@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 4](Images/RNA-seq_Flowchart4.png)
 
-#3-ii. Differential Expression
+# 3-ii. Differential Expression
 Use Cuffmerge and Cuffdiff to compare the tumor and normal conditions. Refer to the Cufflinks manual for a more detailed explanation:
 * http://cole-trapnell-lab.github.io/cufflinks/cuffmerge/index.html
 * http://cole-trapnell-lab.github.io/cufflinks/cuffdiff/index.html
@@ -62,7 +62,7 @@ cuffdiff -p 2 -L UHR,HBR -o cuffdiff --library-type fr-firststrand --frag-len-me
 ```
 ---
 
-##edgeR Analysis		
+## edgeR Analysis		
 
 In this tutorial you will:
 
@@ -82,7 +82,7 @@ rstudio $RNASCRIPTS/edgeR.R
 ```
 
 ---
-##OPTIONAL
+## OPTIONAL
 
 What does the raw output from Cuffdiff look like?
 
