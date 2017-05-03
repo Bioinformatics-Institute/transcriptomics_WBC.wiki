@@ -1,6 +1,6 @@
 ![RNA-seq Flowchart - Module 3](Images/RNA-seq_Flowchart3.png)
 
-#2-ii. Alignment Visualization
+# 2-ii. Alignment Visualization
 Before we can view our alignments in the IGV browser we need to index our BAM files.  We will use samtools index for this purpose.
 
     for i in $(ls tophat)
@@ -8,7 +8,7 @@ Before we can view our alignments in the IGV browser we need to index our BAM fi
         samtools index tophat/$i/accepted_hits.bam tophat/$i/accepted_hits.bam.bai
     done
 ---
-###OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
+### OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 Create comparable files for the HISAT2 alignments
 
     for i in $(ls hisat2/*_sorted.bam)
@@ -16,10 +16,10 @@ Create comparable files for the HISAT2 alignments
         samtools index $i $i.bai
     done
 
-####END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
+#### END OF OPTIONAL ALTERNATIVE - Index HISAT2 BAM files
 ---
 
-##Visualize alignments
+## Visualize alignments
 
 We can observe the mapping files and the genome in a browser. There are several genome browsers available, for a list see [here](https://en.wikipedia.org/wiki/Genome_browser) "Genome Browsers: WIKIPEDIA". We will use IGV, as it is small and fast to run. To open a mapping file and genome, you would use the following syntax:
 
